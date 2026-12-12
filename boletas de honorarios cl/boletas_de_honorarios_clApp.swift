@@ -1,18 +1,16 @@
-//
-//  boletas_de_honorarios_clApp.swift
-//  boletas de honorarios cl
-//
-//  Created by Francisco Barra on 12-12-26.
-//
-
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 @main
 struct boletas_de_honorarios_clApp: App {
+    @State private var sessionStore = SessionStore()
+    @State private var reportsStore = ReportsStore()
+    @State private var pdfStore = PDFStore()
+
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            CachedAnnualReport.self,
+            CachedMonthlyReport.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -25,7 +23,10 @@ struct boletas_de_honorarios_clApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environment(sessionStore)
+                .environment(reportsStore)
+                .environment(pdfStore)
         }
         .modelContainer(sharedModelContainer)
     }
